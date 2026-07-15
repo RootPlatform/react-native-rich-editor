@@ -339,8 +339,12 @@ export default class RichTextEditor extends Component {
     this.selectionChangeListeners = [...this.selectionChangeListeners, listener];
   }
 
+  /** Subscribes to cursor context updates. Returns an unsubscribe function. */
   subscribeToCursorContext(listener) {
     this.cursorContextListeners = [...this.cursorContextListeners, listener];
+    return () => {
+      this.cursorContextListeners = this.cursorContextListeners.filter((l) => l !== listener);
+    };
   }
 
   /**
