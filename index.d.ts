@@ -270,7 +270,8 @@ export declare class RichEditor extends React.Component<RichEditorProps> {
 
   registerToolbar: (listener: SelectionChangeListener) => void;
 
-  subscribeToCursorContext: (listener: CursorContextListener) => void;
+  /** Subscribes to cursor context updates. Returns an unsubscribe function. */
+  subscribeToCursorContext: (listener: CursorContextListener) => () => void;
 
   /**
    * @deprecated please use onFocus
